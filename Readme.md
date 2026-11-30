@@ -1,41 +1,30 @@
-Contact Directory Management System
-A simple Contact Directory Management System built in C using a Binary Search Tree (BST).
+# Contact Directory Management System
 
-Features
-Add new contacts
-Search contacts by ID
-Display all contacts in sorted order
-Prevent duplicate contact IDs
-Data Structure Used
-Binary Search Tree (BST)
-Each contact stores:
+## About the Project
+The Contact Directory Management System is a simple console-based application developed in C language. It helps users store, search, and display contact information using a Binary Search Tree (BST).
 
-ID
-Name
-Phone Number
-Menu Options
-Add Contact
-Search Contact by ID
-Display All Contacts
-Exit
-How to Run
-Compile:
+## Features
+- Add a new contact (ID, Name, Phone Number)
+- Search contact by ID
+- Display all contacts in sorted order
+- Exit the program
 
-gcc main.c -o main
-Run:
+## Concepts Used
+- C Programming
+- Structures
+- Pointers
+- Dynamic Memory Allocation
+- Binary Search Tree (BST)
+- Searching
+- Inorder Traversal
 
-./main
-Example
-===== Contact Directory =====
-1. Add Contact
-2. Search Contact by ID
-3. Display All Contacts
-4. Exit
-Learning Outcomes
-Dynamic Memory Allocation
-Binary Search Tree Operations
-Recursion
-Searching and Traversal Techniques
-Structure Handling in C
-Author
-Dipesh Parihariya
+## How to Run
+1. Compile the program.
+2. Run the executable.
+3. Choose options from the menu.
+
+## Language
+C
+
+## Project Type
+Console-Based Mini Project
