@@ -8,6 +8,44 @@ struct Contact {
     struct Contact *left;
     struct Contact *right;
 };
+struct Contact *createNode(int id, char name[], char phone[]) {
+    struct Contact *node = (struct Contact *)malloc(sizeof(struct Contact));
+    node->id = id;
+    strcpy(node->name, name);
+    strcpy(node->phone, phone);
+    node->left = NULL;
+    node->right = NULL;
+    return node;
+}
+struct Contact *insert(struct Contact *root, int id, char name[], char phone[]) {
+    if (root == NULL)
+        return createNode(id, name, phone);
+    if (id < root->id)
+        root->left = insert(root->left, id, name, phone);
+    else if (id > root->id)
+        root->right = insert(root->right, id, name, phone);
+    else
+        printf("Contact with ID %d already exists!\n", id);
+    return root;
+}
+struct Contact *search(struct Contact *root, int id) {
+    if (root == NULL || root->id == id)
+        return root;
+
+    if (id < root->id)
+        return search(root->left, id);
+    return search(root->right, id);
+}
+void printContact(struct Contact *root) {
+    printf("ID: %d | Name: %s | Phone: %s\n", root->id, root->name, root->phone);
+}
+void inorder(struct Contact *root) {
+    if (root != NULL) {
+        inorder(root->left);
+        printContact(root);
+        inorder(root->right);
+    }
+}
 int main() {
     struct Contact *root = NULL;
     struct Contact *found;
@@ -18,9 +56,7 @@ int main() {
         printf("1. Add Contact\n");
         printf("2. Search Contact by ID\n");
         printf("3. Display All Contacts (Inorder)\n");
-        printf("4. Display Preorder Traversal\n");
-        printf("5. Display Postorder Traversal\n");
-        printf("6. Exit\n");
+        printf("4. Exit\n");
         printf("Enter your choice: ");
         scanf("%d", &choice);
         switch (choice) {
@@ -28,9 +64,9 @@ int main() {
                 printf("Enter ID: ");
                 scanf("%d", &id);
                 printf("Enter Name: ");
-                scanf(" %c", name);
+                scanf("%49s", name);
                 printf("Enter Phone: ");
-                scanf("%d", phone);
+                scanf("%9s", phone);
                 root = insert(root, id, name, phone);
                 break;
             case 2:
@@ -49,24 +85,12 @@ int main() {
                     inorder(root);
                 break;
             case 4:
-                if (root == NULL) 
-                    printf("Directory is empty.\n");
-                else 
-                    preorder(root);
-                break;
-            case 5:
-                if (root == NULL) 
-                    printf("Directory is empty.\n");
-                else 
-                    postorder(root);
-                break;
-            case 6:
                 printf("Exiting program.\n");
                 break;
             default:
                 printf("Invalid choice! Try again.\n");
         }
 
-    } while (choice != 6);
+    } while (choice != 4);
     return 0;
 }
